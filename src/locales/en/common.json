@@ -1,0 +1,35 @@
+{
+  "app": {
+    "title": "Access Manager",
+    "description": "Manage API access tokens across your services."
+  },
+  "filters": {
+    "allServices": "All Services",
+    "allStatuses": "All Statuses"
+  },
+  "table": {
+    "service": "Service",
+    "token": "Token",
+    "expiryDate": "Expiry Date",
+    "status": "Status",
+    "actions": "Actions",
+    "noResults": "No tokens found matching your filters.",
+    "renew": "Renew",
+    "renewing": "Renewing…",
+    "sortAsc": "Sorted ascending",
+    "sortDesc": "Sorted descending"
+  },
+  "status": {
+    "active": "Active",
+    "expired": "Expired",
+    "revoked": "Revoked"
+  },
+  "services": {
+    "GitHub": "GitHub",
+    "Slack": "Slack",
+    "AWS": "AWS",
+    "Stripe": "Stripe",
+    "Vercel": "Vercel",
+    "Datadog": "Datadog"
+  }
+}
