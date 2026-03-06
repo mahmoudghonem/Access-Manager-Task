@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useCallback } from "react";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { useTokens } from "@/hooks/use-tokens";
 import { useTokenRenew } from "@/hooks/use-token-renew";
@@ -9,10 +10,28 @@ import { TokenFilters } from "@/components/tokens/token-filters";
 import { TokenTable } from "@/components/tokens/token-table";
 import { TokenTableSkeleton } from "@/components/tokens/token-table-skeleton";
 
-export default function Home() {
+function TokensPage() {
   const { t } = useTranslation();
-  const [serviceFilter, setServiceFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const serviceFilter = searchParams.get("service") ?? "all";
+  const statusFilter = searchParams.get("status") ?? "all";
+
+  const setFilter = useCallback(
+    (key: string, value: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (value === "all") {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname);
+    },
+    [searchParams, router, pathname],
+  );
 
   const { tokens, loading, refetch } = useTokens({
     service: serviceFilter,
@@ -35,8 +54,8 @@ export default function Home() {
         <TokenFilters
           serviceFilter={serviceFilter}
           statusFilter={statusFilter}
-          onServiceChange={setServiceFilter}
-          onStatusChange={setStatusFilter}
+          onServiceChange={(v) => setFilter("service", v)}
+          onStatusChange={(v) => setFilter("status", v)}
         />
       </div>
 
@@ -54,5 +73,13 @@ export default function Home() {
         />
       )}
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense>
+      <TokensPage />
+    </Suspense>
   );
 }
